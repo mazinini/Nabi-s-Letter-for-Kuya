@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Kuya</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #beb5f7, #abd2ec, #96f3f8);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --accent: #f472b6;
+      --text-main: #334155;
+      --text-soft: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      padding: 32px 28px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 160px;
+      height: 160px;
+      background: #fde68a;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .container::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 200px;
+      height: 200px;
+      background: #bfdbfe;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--text-main);
+    }
+
+    .header p {
+      margin-top: 8px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 18px auto;
+    }
+
+    .letter {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      white-space: pre-line; /* Important: keeps line breaks */
+      position: relative;
+      z-index: 1;
+    }
+
+    .signature {
+      margin-top: 32px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .signature span {
+      display: block;
+      margin-top: 6px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Floating Christmas elements */
+    .snowflake {
+      position: absolute;
+      color: white;
+      font-size: 14px;
+      opacity: 0.6;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 1.9rem;
+      }
+
+      .letter {
+        font-size: 1rem;
+      }
+
+      .container {
+        padding: 24px 20px 32px;
+      }
+    }
+      /* Opening animation */
+    .opening {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .opening.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .opening-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      padding: 40px 36px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      animation: float 3s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .opening-card h2 {
+      font-family: 'Playfair Display', serif;
+      margin: 12px 0;
+      color: var(--text-main);
+    }
+
+    .opening-card .small {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .opening-card span {
+      font-size: 2rem;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Scrollable letter */
+    .letter {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .letter::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .letter::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Opening Screen -->
+  <div class="opening" id="opening">
+    <div class="opening-card">
+      <p class="small">you have received a letter ✨</p>
+      <h2>Tap to Open</h2>
+      <span>🎄</span>
+    </div>
+  </div>
+
+  <div class="container" id="letterContainer">
+    <div class="header">
+      <h1>🎄 Merry Christmas</h1>
+      <div class="divider"></div>
+      <p>a little letter just for you</p>
+    </div>
+
+    <!-- 
+      =============================
+      PUT YOUR MESSAGE HERE ONLY
+      Edit the text below 👇
+      =============================
+    -->
+    <div class="letter">
+Dear Kuya,
+
+
+Merry Christmas, Kuya!!
+I hope and pray po that you are truly enjoying Christmas right now. I hope you feel the warmth, peace, and happiness that this season brings—not just today, but even beyond the holidays. 
+
+Thank you so much for always being there for me, ya. Thank you for listening to my problems, my rants, and even my random thoughts without judgment. Thank you kay because of you, naa koy kuya nga akong gina look up-an and gina admire. Because of you, I got to experience what it truly feels like to have a brother—someone steady, understanding, and dependable. You have this calm strength about you that makes me feel safe, and that’s something I really like about you.
+
+I will always pray for your success in life, kuya. My support and belief in you will never waver. I am always proud to have a cousin like you—permi gyud nako ka gina flex because proud gyud ko nga naa koy kuya nga caring, loving, and genuinely kind. You have a good heart and a strong mind, and the way you handle responsibilities really inspires me. If anything ever happens, kuya, naa ra gyud ko here for you always. You don’t have to face things alone or pretend to be strong all the time. You can lean on us, you family, and me, just like how you’ve always been there for me. I want you to know that you are appreciated more than you realize.
+Keep chasing your dreams, kuya. You are capable of so much, and I know that all your hard work and sacrifices will pay off. I’m always cheering for you, always proud of you, and always grateful to have you in my life.
+Merry Christmas, Kuya!
+May God continue to bless you, guide your steps, and protect you always.
+
+
+
+
+    </div>
+
+    <div class="signature">
+      With love this Christmas,
+      <span>Nabi</span>
+    </div>
+  </div>
+
+  <!-- Snowflakes -->
+  <script>
+    const snowflakeCount = 25;
+
+    for (let i = 0; i < snowflakeCount; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.innerHTML = '❄';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.animationDuration = 5 + Math.random() * 5 + 's';
+      snowflake.style.fontSize = 10 + Math.random() * 14 + 'px';
+      snowflake.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(snowflake);
+    }
+      
+    const opening = document.getElementById('opening');
+    const letterContainer = document.getElementById('letterContainer');
+
+    letterContainer.style.display = 'none';
+
+    opening.addEventListener('click', () => {
+      opening.classList.add('hide');
+      setTimeout(() => {
+        opening.style.display = 'none';
+        letterContainer.style.display = 'block';
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>
+
